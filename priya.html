@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Travel Website</title>
+  <style>
+    :root{
+      --bg:#1e272e;
+      --brand:#ff6600;
+      --text:#333;
+      --card:#fff;
+      --shadow:0 4px 10px rgba(0,0,0,.12);
+      --radius:14px;
+      --pad: clamp(14px, 2.2vw, 22px);
+      --maxw: 1100px;
+    }
+
+    /* Reset & base */
+    *{
+      box-sizing:border-box;margin:0;padding:0}
+    html{
+      scroll-behavior:smooth}
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      color:var(--text);
+      line-height:1.6;
+      background:#fafafa}
+
+    .container{
+      max-width:var(--maxw);
+      margin:0 auto;
+      padding:0 var(--pad)}
+
+    /* Navbar */
+    nav{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:var(--bg);
+      color:#fff;
+      box-shadow:0 2px 10px rgba(0,0,0,.18);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px var(--pad)}
+    .brand{
+      font-size:clamp(1.1rem,2.4vw,1.5rem);
+      font-weight:800;
+      letter-spacing:.3px}
+    .nav-links{
+      list-style:none;
+      display:flex;
+      gap:22px
+    }
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:700}
+    .nav-links a:focus-visible,.nav-links a:hover{outline:none;text-decoration:underline}
+
+    /* Mobile menu */
+    .menu-btn{
+      display:none;
+      background:transparent;
+      border:0;
+      color:#fff;
+      font-size:1.6rem;line-height:1;
+      cursor:pointer;
+    }
+    .menu-btn:focus-visible{
+      outline:2px solid #fff;
+      outline-offset:4px}
+
+    @media (max-width: 760px){
+      .menu-btn{
+        display:block
+      }
+      .nav-links{
+        position:fixed;
+        inset:56px 0 auto 0;
+        background:var(--bg);
+        flex-direction:column;
+        gap:10px;
+        padding:12px var(--pad) 22px;
+        border-bottom:1px solid rgba(255,255,255,.08);
+        transform:translateY(-120%);
+        transition:transform .28s ease;
+        will-change:transform
+      }
+      .nav-links.open{
+        transform:translateY(0)
+      }
+    }
+
+    /* Hero */
+    header{
+      min-height:100svh;
+      display:grid;
+      place-items:center;
+      text-align:center;
+      color:#fff;
+      position:relative;
+      isolation:isolate;
+      background: #000;
+    }
+    .hero-bg{
+      position:absolute;
+      inset:0;
+      z-index:-2;
+      background:url('https://static2.tripoto.com/media/filter/tst/img/OgData/1624352076_maxresdefault_fotor.jpg') center/cover no-repeat;
+      filter:contrast(1.05) saturate(1.05);
+    }
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.35) 40%,rgba(0,0,0,.55));
+      z-index:-1
+    }
+    .hero h1{
+      font-size:clamp(2rem,6vw,3.3rem);
+      text-shadow:2px 2px 12px rgba(0,0,0,.6)}
+    .hero p{
+      margin:.7rem auto 1.2rem;
+      max-width:42ch;
+      font-size:clamp(1rem,2.5vw,1.2rem);
+      opacity:.95
+    }
+    .btn{
+      display:inline-block;
+      background:var(--brand);
+      color:#fff;
+      border:0;
+      border-radius:10px;
+      padding:12px 18px;
+      font-weight:800;
+      text-decoration:none;
+      box-shadow:var(--shadow);
+      transition:transform .15s ease;
+    }
+    .btn:hover{
+      transform:translateY(-1px)
+    }
+    .btn:focus-visible{
+      outline:3px solid #fff;
+      outline-offset:3px
+    }
+
+    /* Sections */
+    section{
+      padding: clamp(40px, 6vw, 70px) 0
+    }
+    section h2{
+      font-size:clamp(1.4rem,3.5vw,2rem);margin-bottom:14px
+    }
+
+    /* Grid */
+    .grid{
+      display:grid;
+      gap:18px;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));
+      margin-top:18px
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 8px 18px rgba(0,0,0,.15)
+    }
+    .card figure{
+      aspect-ratio:16/10;
+      overflow:hidden
+    }
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block
+    }
+    .card h3{
+      padding:12px 12px 6px;
+      font-size:1.1rem
+    }
+    .card p{
+      padding:0 12px 16px;
+      font-size:.95rem;
+      opacity:.85
+    }
+
+    /* Contact */
+    .contact{
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding: clamp(16px, 3.5vw, 28px)
+    }
+    .row{
+      display:grid;
+      gap:14px;grid-template-columns:1fr
+    }
+    .row label{
+      font-weight:700
+    }
+    .row input,.row textarea{
+      width:100%;
+      padding:12px;
+      border-radius:10px;
+      border:1px solid #e5e7eb;
+      font:inherit;
+      background:#fff
+    }
+    .row textarea{
+      min-height:120px;
+      resize:vertical
+    }
+    .row .actions{
+      display:flex;
+      justify-content:flex-start
+    }
+    .row .actions .btn{
+      margin-top:4px
+    }
+
+    /* Footer */
+    footer{
+      background:var(--bg);
+      color:#fff;
+      text-align:center; 
+      padding:18px;
+      margin-top:26px
+    }
+
+    .contact {
+      background:url(https://as1.ftcdn.net/jpg/01/63/72/22/1000_F_163722279_UbYYpEfHLGfCHYBn5byvU4zlantuVCRp.jpg) ;
+      width: auto;
+      height: max-content;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-inner container" role="navigation" aria-label="Main">
+      <div class="brand">Modern Travel</div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links" id="primaryNav">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="container">
+      <h1>Discover the World</h1>
+      <p>we believe travel is more than destinations—it’s about experiences, smiles, and stories. From misty hills to sunny beaches, we help you discover the heart of every place.”
+</p>
+      <a class="btn" href="#destinations">Explore Now</a>
+    </div>
+  </header>
+
+  <!-- Destinations -->
+  <section id="destinations" class="container">
+    <h2>Popular Destinations</h2>
+    <p>Hand-picked places you’ll love:</p>
+    <div class="grid" id="destinationGrid" aria-live="polite">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <div class="contact" role="form" aria-labelledby="contactTitle">
+      <form class="row" onsubmit="event.preventDefault(); alert('Thanks! We will reach out soon.');">
+        <div>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div>
+          <label for="msg">Message</label>
+          <textarea id="msg" name="message" placeholder="How can we help?"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Modern Travel • </p>
+    <p>Phone no : 1234567890 | Email-id : priya@gmail.com</p>
+    <p>kerala</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle (accessible)
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('primaryNav');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    // Data Array (looping model)
+    const destinations = [
+      {name: "MUNNAR", img: "https://ticket2holidays.com/uploads/0000/1/2022/09/05/india-kerala-munnar-thee-berg-ss-c4ompi.jpg", desc: "Munnar is like a fairytale hill town wrapped in rolling tea gardens and soft misty clouds. 🌿☁ It’s where little streams, blooming flowers, and cool breezes make nature feel extra magical. ✨💚"},
+      {name: "THEKKADY", img: "https://www.ekeralatourism.net/wp-content/uploads/2016/11/1-Wildlife-Spotting.jpg", desc: "Thekkady is a dreamy jungle escape where elephants roam freely and the air smells of spice gardens. 🐘🌿 A boat ride on Periyar Lake feels like gliding through nature’s own storybook. 🌊✨"},
+      {name: "KOVALAM", img: "https://hikerwolf.com/wp-content/uploads/2020/09/Kovalam_Beach1.jpg", desc: "Kovalam is a sunny seaside hug with golden sands and playful waves kissing your feet. 🌊☀ Its crescent-shaped beaches glow like a smile under the lighthouse’s watch. 🏖✨"},
+      {name: "ALLEPPAY", img: "https://www.ekeralatourism.net/wp-content/uploads/2015/12/Alleppey.png", desc: "Alleppey is a watery wonderland where cozy houseboats drift through dreamy backwaters. 🚤🌴 It’s like nature’s lullaby with swaying palms, rippling canals, and golden sunsets. 🌅"},
+      {name: "KOCHI", img: "https://www.tourmyindia.com/socialimg/cochin-tourism.jpg", desc: "Cochin, the Queen of the Sea, where fishing nets dance and sunsets smile. 🌊🌅Sip chai, wander streets, and fall in love with its charm. ☕💛"}
+    ];
+
+    // Render cards
+    const grid = document.getElementById("destinationGrid");
+    destinations.forEach(dest => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <figure>
+          <img src="${dest.img}" alt="${dest.name}" loading="lazy" decoding="async">
+        </figure>
+        <h3>${dest.name}</h3>
+        <p>${dest.desc}</p>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
+
